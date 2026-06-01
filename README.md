@@ -96,6 +96,7 @@
 - Flutter App Development
 - Backend with Django
 - React
+- Ejs
 
 ---
 

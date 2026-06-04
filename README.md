@@ -17,7 +17,7 @@
 - 💬 Ask me about:  
   `Python`, `Flask`, `HTML/CSS`,`JavaScript`, `SQL`, `Git`, `VS Code`, `AWS`, `Machine Learning`, `React`
 - 📫 Reach me at: **reachoutshailender@gmail.com**
-- ⚡ Fun Fact: I love solving real-world problems with code 🧠💻
+- ⚡ Fun Fact: I love solving real-world problems with code+AI🧠💻
 
 ---
 

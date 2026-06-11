@@ -1,4 +1,4 @@
-<h1 align="center">Hi 👋, I'm Shailendra</h1>
+<h1 align="center">Hi 👋, I'm Shailender</h1>
 <h3 align="center">A Passionate Engineering Student | Learner | Innovator</h3>
 
 <p align="center">

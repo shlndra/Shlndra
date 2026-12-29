@@ -1,109 +1,157 @@
-<h1 align="center">Hi 👋, I'm Shailender</h1>
-<h3 align="center">A Passionate Engineering Student | Learner | Innovator</h3>
-
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&center=true&vCenter=true&width=435&lines=Machine+Learning+Enthusiast;Artificial+Intelligence+Explorer;Data+Science+Learner;Open+Source+Contributor;Always+Learning+Something+New!" alt="Typing SVG" />
-</p>
-<img src="https://raw.githubusercontent.com/shlndra/shlndra/main/banner1.png" alt="GitHub Banner" width="100%" />
-
-
----
-
-## 🧑‍💻 About Me
-
-- 🎓 B.Tech CSE (AI & ML) Student  
-- 🔭 Currently building projects using **Flask, Python, Node.js, and Flutter**
-- 🌱 Learning **Data Structures in Java**, **Advanced ML**, and **System Design**
-- 💬 Ask me about:  
-  `Python`, `Flask`, `HTML/CSS`,`JavaScript`, `SQL`, `Git`, `VS Code`, `AWS`, `Machine Learning`, `React`
-- 📫 Reach me at: **reachoutshailender@gmail.com**
-- ⚡ Fun Fact: I love solving real-world problems with code+AI🧠💻
-
----
-
-## 🛠️ My Skills
-
-### 🤖 AI/ML Tools & Libraries
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat&logo=matplotlib&logoColor=white)
-![Seaborn](https://img.shields.io/badge/Seaborn-0D3A58?style=flat&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=flat&logo=keras&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white)
-
-### 💻 Programming Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=java&logoColor=white)
-
-### 🌐 Web Technologies
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat&logo=css3&logoColor=white)
-
-### 🧩 Frameworks & Libraries
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat&logo=express&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat&logo=flutter&logoColor=white)
-
-### 🗃️ Databases
-![MySQL](https://img.shields.io/badge/MySQL-00758F?style=flat&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat&logo=mongodb&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)
-
-### 💻 Operating Systems
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/macOS-000000?style=flat&logo=apple&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat&logo=windows&logoColor=white)
-
----
-
-## ☁️ Cloud Hosting & Deployment
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat&logo=netlify&logoColor=white)
-![Replit](https://img.shields.io/badge/Replit-667881?style=flat&logo=replit&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-121013?style=flat&logo=github&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
-
----
-
-## 🔧 Tools & Platforms
-![Jupyter Notebook](https://img.shields.io/badge/Jupyter%20Notebook-F37626?style=flat&logo=jupyter&logoColor=white)
-![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat&logo=google-colab&logoColor=white)
-![Spyder](https://img.shields.io/badge/Spyder-FF0000?style=flat&logo=spyder-ide&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visual-studio-code&logoColor=white)
-![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=flat&logo=kaggle&logoColor=white)
-![Anaconda](https://img.shields.io/badge/Anaconda-44A833?style=flat&logo=anaconda&logoColor=white)
-
----
-
-## 📈 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=shlndra&show_icons=true&theme=radical" />
-  <br/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=shlndra&theme=radical" />
+  <a href="https://shailender.live"><img src="assets/header.svg" width="100%" alt="Shailender. I build AI tools, backend services and web apps. Open to work. Coloured cars named after my tools sort themselves into four lanes: AI and ML, Backend, Web and Data."></a>
 </p>
 
----
+<p align="center">
+  <a href="https://shailender.live"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Portfolio-7C3AED?style=for-the-badge" alt="Portfolio"></a>
+  <a href="https://shailender.live/resume.pdf"><img src="https://img.shields.io/badge/%F0%9F%93%84_Resume-E0315A?style=for-the-badge" alt="Resume"></a>
+  <a href="https://www.linkedin.com/in/shailender-%E2%80%8E-18a18528a"><img src="https://img.shields.io/badge/%F0%9F%92%BC_LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
+  <a href="https://medium.com/@shlndra"><img src="https://img.shields.io/badge/%F0%9F%93%9D_Medium-12915C?style=for-the-badge" alt="Medium"></a>
+  <a href="mailto:reachoutshailender@gmail.com"><img src="https://img.shields.io/badge/%F0%9F%93%AB_Email-E8590C?style=for-the-badge" alt="Email"></a>
+</p>
 
-## 🌱 Currently Learning
-- Java DSA (Data Structures and Algorithms)
-- Advanced Machine Learning
-- Flutter App Development
-- Backend with Django
-- React
-- Ejs
+## 👋 Hi, I'm Shailender
 
----
+- 🎓 Final-year B.Tech CSE (AI & ML) student at Sushant University, graduating in 2027
+- 🚀 Founder and technical lead at **Velrix Core**. I built its e-commerce platform and led a 15-member team
+- 📊 Data science intern at **Prodigy Infotech** and **Future Interns** in 2025
+- 📄 Co-wrote a [paper on text classification](https://github.com/shlndra/ResearchPaper) with Rinky Ahuja, under review at INDIACom-2027
+- 💼 Open to AI/ML, backend and full stack roles or internships in Gurugram, Delhi or remote
+- ⚡ Fun fact: the cars above work like my SmartLane project, which sorts traffic into lanes by vehicle size
 
-## 🌐 Let's Connect
+## ⭐ Featured projects
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shailender-18a18528a)  
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@shlndra)
----
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ask-mcp.vercel.app"><img src="assets/ask-mcp.png" width="100%" alt="ask-mcp answering a question with its sources"></a>
+      <h3><a href="https://github.com/shlndra/ask-mcp">ask-mcp</a></h3>
+      <p>🔌 Lets AI assistants search docs and GitHub repos, and get answers with sources.</p>
+      <p>
+        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+        <img src="https://img.shields.io/badge/Next.js-2B2D42?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/MCP-7C3AED?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP">
+      </p>
+      <p><a href="https://ask-mcp.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-E0315A?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://smart-lane-git-main-shlndras-projects.vercel.app"><img src="assets/smartlane.png" width="100%" alt="SmartLane simulation of vehicles moving into lanes before a checkpoint"></a>
+      <h3><a href="https://github.com/shlndra/SmartLane">SmartLane</a></h3>
+      <p>🚦 Tells drivers which lane to take before a toll, based on vehicle size.</p>
+      <p>
+        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+        <img src="https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white" alt="Leaflet">
+        <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white" alt="Firebase">
+      </p>
+      <p><a href="https://smart-lane-git-main-shlndras-projects.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-2563EB?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://clauselens-pi.vercel.app"><img src="assets/clauselens.png" width="100%" alt="ClauseLens showing risk scores for each clause of a contract"></a>
+      <h3><a href="https://github.com/shlndra/clauselens">ClauseLens</a></h3>
+      <p>⚖️ Splits a contract into clauses and scores how risky each one is.</p>
+      <p>
+        <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+        <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+        <img src="https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white" alt="spaCy">
+      </p>
+      <p><a href="https://clauselens-pi.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-E8590C?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://school-os-five-xi.vercel.app"><img src="assets/school-os.png" width="100%" alt="School OS dashboard with students, admissions, attendance and fees"></a>
+      <h3><a href="https://github.com/shlndra/school-os">School OS</a></h3>
+      <p>🏫 Runs a school's admissions, academics, fees and payroll in one place.</p>
+      <p>
+        <img src="https://img.shields.io/badge/React-149ECA?style=flat-square&logo=react&logoColor=white" alt="React">
+        <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+        <img src="https://img.shields.io/badge/SQLite-0F80CC?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+      </p>
+      <p><a href="https://school-os-five-xi.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-12915C?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://patchscope.vercel.app"><img src="assets/patchscope.png" width="100%" alt="patchscope listing bugs in a repo with a suggested fix"></a>
+      <h3><a href="https://github.com/shlndra/patchscope">patchscope</a></h3>
+      <p>🐞 Finds bugs in a GitHub repo and suggests each fix as a diff.</p>
+      <p>
+        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+        <img src="https://img.shields.io/badge/Next.js-2B2D42?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/GitHub_API-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub API">
+      </p>
+      <p><a href="https://patchscope.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-7C3AED?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://tiny-gpt-swart.vercel.app"><img src="assets/tiny-gpt.png" width="100%" alt="tiny-gpt predicting the next letter of a Shakespeare line"></a>
+      <h3><a href="https://github.com/shlndra/tiny-gpt">tiny-gpt</a></h3>
+      <p>🤖 A small GPT I wrote from scratch, with no ML library. It trains in your browser.</p>
+      <p>
+        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+        <img src="https://img.shields.io/badge/Next.js-2B2D42?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+        <img src="https://img.shields.io/badge/Transformer-E0315A?style=flat-square" alt="Transformer">
+      </p>
+      <p><a href="https://tiny-gpt-swart.vercel.app"><img src="https://img.shields.io/badge/%E2%96%B6_Live_demo-FFC400?style=for-the-badge" alt="Live demo"></a></p>
+    </td>
+  </tr>
+</table>
+
+### 🧩 More builds
+
+- 🌧️ **[rainy-evals](https://github.com/shlndra/rainy-evals)** ([live](https://rainy-evals.vercel.app)): tests a RAG chatbot on 50 questions, and 10 of them are tricks
+- 🔍 **[tiny-rag](https://github.com/shlndra/tiny-rag)** ([live](https://tiny-rag.vercel.app)): a RAG pipeline with every step written by hand
+- 📦 **[OrderHub](https://github.com/shlndra/orderhub-spring-boot)**: a Java 21 and Spring Boot order API. In one test, 12 buyers race for 5 units and it never oversells
+- ✅ **[TaskFlow](https://github.com/shlndra/taskflow-react-java)** ([live](https://taskflow-react-java.vercel.app)): a React Kanban board with a plain Java REST API. The live demo saves tasks in your browser
+
+## 📈 Commit tracker
+
+<p align="center">
+  <img src="assets/commit-snake.svg" width="99%" alt="A snake eating the green squares of my GitHub commit calendar">
+  <img src="assets/commit-3d.svg" width="99%" alt="My GitHub commits over the last year as 3D green blocks">
+  <img src="https://streak-stats.demolab.com/?user=shlndra&theme=radical&card_width=700" width="99%" alt="My total contributions, current streak and longest streak">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=shlndra&theme=redical&area=true&radius=8&custom_title=Daily%20GitHub%20activity%20in%20the%20last%2031%20days" width="99%" alt="Graph of my daily GitHub activity in the last 31 days">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=shlndra&theme=radical" width="49%" alt="My GitHub stats: stars, commits, pull requests and issues">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=shlndra&theme=radical" width="49%" alt="My top languages by repo">
+</p>
+
+## 🛠️ Tech stack
+
+<table>
+  <tr>
+    <td width="26%"><b>💻 Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,ts,js,java,dart,html,css" alt="Python, TypeScript, JavaScript, Java, Dart, HTML, CSS"></td>
+  </tr>
+  <tr>
+    <td><b>🧠 AI and ML</b></td>
+    <td>
+      <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv,anaconda" alt="PyTorch, TensorFlow, scikit-learn, OpenCV, Anaconda"><br>
+      <img src="https://img.shields.io/badge/NumPy-4D77CF?style=flat-square&logo=numpy&logoColor=white" alt="NumPy">
+      <img src="https://img.shields.io/badge/pandas-E70488?style=flat-square&logo=pandas&logoColor=white" alt="pandas">
+      <img src="https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white" alt="spaCy">
+      <img src="https://img.shields.io/badge/Keras-D00000?style=flat-square&logo=keras&logoColor=white" alt="Keras">
+      <img src="https://img.shields.io/badge/Matplotlib-11557C?style=flat-square" alt="Matplotlib">
+      <img src="https://img.shields.io/badge/Seaborn-4C9A8F?style=flat-square" alt="Seaborn">
+      <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white" alt="Jupyter">
+      <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle">
+      <img src="https://img.shields.io/badge/Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white" alt="Google Colab">
+    </td>
+  </tr>
+  <tr>
+    <td><b>⚙️ Backend</b></td>
+    <td><img src="https://skillicons.dev/icons?i=spring,fastapi,flask,nodejs,express" alt="Spring Boot, FastAPI, Flask, Node.js, Express"></td>
+  </tr>
+  <tr>
+    <td><b>🎨 Web and mobile</b></td>
+    <td><img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,vite,flutter" alt="React, Next.js, Tailwind CSS, Vite, Flutter"></td>
+  </tr>
+  <tr>
+    <td><b>🗄️ Data</b></td>
+    <td><img src="https://skillicons.dev/icons?i=mysql,postgres,sqlite,mongodb,supabase,firebase" alt="MySQL, PostgreSQL, SQLite, MongoDB, Supabase, Firebase"></td>
+  </tr>
+  <tr>
+    <td><b>☁️ Cloud and tools</b></td>
+    <td><img src="https://skillicons.dev/icons?i=docker,aws,vercel,netlify,githubactions,git,github,linux,vscode" alt="Docker, AWS, Vercel, Netlify, GitHub Actions, Git, GitHub, Linux, VS Code"></td>
+  </tr>
+</table>
 
 > “Code is like humor. When you have to explain it, it’s bad.” – Cory House

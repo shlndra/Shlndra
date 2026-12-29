@@ -1,58 +1,127 @@
-// Draws two pictures of my GitHub commit calendar for the profile README:
-//   assets/commit-snake.svg  a snake that eats the green squares
-//   assets/commit-3d.svg     the same year as 3D blocks
+// Draws the commit tracker for the profile README:
+//   assets/commit-snake.svg   a snake that eats the green squares of my commit calendar
+//   assets/commit-3d.svg      the same year as 3D blocks
+//   assets/commit-streak.svg  total, current streak and longest streak
+//   assets/commit-month.svg   a line graph of the last 31 days
+//   assets/commit-stats.svg   active days, stars, pull requests, issues and repos
 //
-// Runs once a day from .github/workflows/commit-calendar.yml and needs no packages.
-// To try it locally with saved data: node scripts/commit-calendar.mjs --data days.json
+// The counts come from GitHub's own calendar, private repos included. That calendar skips commits
+// whose email is not linked to my account, so those are added here:
+//   - unlinked-commits.json has the older ones and the private ones, as dates and counts only
+//   - new ones in my public repos are looked up on every run, by my name
+//
+// Runs from .github/workflows/commit-calendar.yml and needs no packages.
+// To try it with saved data: node scripts/commit-calendar.mjs --data saved.json
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-
-const COLORS = {
-  card: "#141321",
-  title: "#FE428E",
-  number: "#F8D847",
-  text: "#A9FEF7",
-  muted: "#8B88B5",
-  empty: "#2B2950",
-  green: ["#2B2950", "#14713F", "#1FA354", "#37D273", "#8BFFB0"], // level 0 to 4
-};
-const FONT = `font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"`;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-
-const round = (n) => Math.round(n * 10) / 10;
-const pct = (n) => `${Math.round(n * 10000) / 100}%`;
+import { drawMonth, drawStats, drawStreak } from "./commit-cards.mjs";
+import { COLORS, FONT, MONTHS, REDUCED_MOTION, pct, plural, round, shortDate } from "./style.mjs";
 
 // ---------- data ----------
 
-async function fetchDays(login, token) {
-  const query = `query ($login: String!) {
-    user(login: $login) {
-      contributionsCollection {
-        contributionCalendar {
-          weeks { contributionDays { date weekday contributionCount contributionLevel } }
-        }
-      }
-    }
-  }`;
+async function ask(query, variables) {
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json", "User-Agent": login },
-    body: JSON.stringify({ query, variables: { login } }),
+    headers: { Authorization: `bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", "User-Agent": variables.login },
+    body: JSON.stringify({ query, variables }),
   });
   if (!response.ok) throw new Error(`GitHub answered with status ${response.status}`);
   const { data, errors } = await response.json();
-  if (errors?.length || !data?.user) throw new Error(errors?.[0]?.message ?? `No GitHub user called ${login}`);
+  if (errors?.length || !data?.user) throw new Error(errors?.[0]?.message ?? `No GitHub user called ${variables.login}`);
+  return data.user;
+}
 
-  return data.user.contributionsCollection.contributionCalendar.weeks.flatMap((week, x) =>
-    week.contributionDays.map((day) => ({
-      x,
-      y: day.weekday,
-      date: day.date,
-      count: day.contributionCount,
-      level: LEVELS[day.contributionLevel] ?? 0,
-    })),
-  );
+async function fetchFromGitHub(login, checkedUntil) {
+  const user = await ask(`query ($login: String!) {
+    user(login: $login) {
+      name
+      pullRequests { totalCount }
+      issues { totalCount }
+      repositoriesContributedTo(first: 1, includeUserRepositories: true, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) { totalCount }
+      repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, orderBy: { field: PUSHED_AT, direction: DESC }) {
+        nodes { name pushedAt stargazerCount }
+      }
+      contributionsCollection {
+        contributionYears
+        contributionCalendar { weeks { contributionDays { date weekday contributionCount } } }
+      }
+    }
+  }`, { login });
+  const { contributionYears, contributionCalendar } = user.contributionsCollection;
+  const repos = user.repositories.nodes;
+  const recentRepos = repos.filter((repo) => repo.pushedAt?.slice(0, 10) >= checkedUntil).map((repo) => repo.name);
+
+  return {
+    days: contributionCalendar.weeks.flatMap((week, x) =>
+      week.contributionDays.map((day) => ({ x, y: day.weekday, date: day.date, count: day.contributionCount })),
+    ),
+    history: await fetchHistory(login, contributionYears),
+    unlinked: await fetchUnlinked(login, user.name ?? login, recentRepos, checkedUntil),
+    stats: {
+      stars: repos.reduce((sum, repo) => sum + repo.stargazerCount, 0),
+      pullRequests: user.pullRequests.totalCount,
+      issues: user.issues.totalCount,
+      repos: user.repositoriesContributedTo.totalCount,
+    },
+  };
+}
+
+// Counts for every day since the account was made, for the total and the streaks.
+async function fetchHistory(login, years) {
+  const year = (y) => `y${y}: contributionsCollection(from: "${y}-01-01T00:00:00Z", to: "${y}-12-31T23:59:59Z") {
+    contributionCalendar { weeks { contributionDays { date contributionCount } } }
+  }`;
+  const user = await ask(`query ($login: String!) { user(login: $login) { ${years.map(year).join("\n")} } }`, { login });
+  const history = {};
+  for (const y of years) {
+    for (const { contributionDays } of user[`y${y}`].contributionCalendar.weeks) {
+      for (const day of contributionDays) if (day.date.startsWith(y)) history[day.date] = day.contributionCount;
+    }
+  }
+  return history;
+}
+
+// New commits in my public repos that carry my name, but that GitHub has not linked to any account.
+async function fetchUnlinked(login, name, repos, checkedUntil) {
+  const letters = (text) => text.toLowerCase().replace(/[^\p{L}]/gu, ""); // skips spaces and invisible characters
+  const found = {};
+  for (const repo of repos) {
+    let cursor = null;
+    do {
+      const user = await ask(`query ($login: String!, $repo: String!, $since: GitTimestamp!, $cursor: String) {
+        user(login: $login) {
+          repository(name: $repo) {
+            defaultBranchRef { target { ... on Commit {
+              history(first: 100, since: $since, after: $cursor) {
+                pageInfo { hasNextPage endCursor }
+                nodes { author { name date user { login } } }
+              }
+            } } }
+          }
+        }
+      }`, { login, repo, since: `${checkedUntil}T00:00:00Z`, cursor });
+      const commits = user.repository?.defaultBranchRef?.target.history;
+      for (const { author } of commits?.nodes ?? []) {
+        const date = author?.date?.slice(0, 10); // the day on my own clock, which is how GitHub counts too
+        if (date > checkedUntil && !author.user && letters(author.name ?? "") === letters(name)) found[date] = (found[date] ?? 0) + 1;
+      }
+      cursor = commits?.pageInfo.hasNextPage ? commits.pageInfo.endCursor : null;
+    } while (cursor);
+  }
+  return found;
+}
+
+function addUp(a, b) {
+  const sum = { ...a };
+  for (const [date, count] of Object.entries(b)) sum[date] = (sum[date] ?? 0) + count;
+  return sum;
+}
+
+// Like GitHub, splits the active days into four groups of about the same size, from few commits to many.
+function withLevels(days) {
+  const counts = days.map((d) => d.count).filter((n) => n > 0).sort((a, b) => a - b);
+  const limits = [1, 2, 3].map((quarter) => counts[Math.floor((counts.length * quarter) / 4)]);
+  return days.map((d) => ({ ...d, level: d.count === 0 ? 0 : 1 + limits.filter((limit) => d.count > limit).length }));
 }
 
 function summarize(days) {
@@ -65,9 +134,6 @@ function summarize(days) {
     weeks: Math.max(...days.map((d) => d.x)) + 1,
   };
 }
-
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const shortDate = (iso) => `${Number(iso.slice(8, 10))} ${MONTHS[Number(iso.slice(5, 7)) - 1]}`;
 
 // One label per month, on the first week that contains the 1st.
 function monthLabels(days) {
@@ -209,7 +275,7 @@ function drawSnake(days) {
     ([name, y]) => `<text x="16" y="${round(top + y * step + cell - 2)}" font-size="10" fill="${COLORS.muted}">${name}</text>`,
   );
 
-  css.push("@media (prefers-reduced-motion:reduce){*{animation:none!important}}");
+  css.push(REDUCED_MOTION);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="t" ${FONT}><title id="t">A snake eats the green squares of a commit calendar with ${plural(total, "contribution")} in the last year</title><style>${css.join("")}</style><rect width="${width}" height="${height}" rx="6" fill="${COLORS.card}"/><text x="16" y="31" font-size="18" font-weight="600" fill="${COLORS.title}">Commit snake</text><text x="${width - 22}" y="31" font-size="14" text-anchor="end" fill="${COLORS.text}"><tspan fill="${COLORS.number}" font-weight="700">${total}</tspan> ${total === 1 ? "contribution" : "contributions"} in the last year</text>${months.join("")}${weekdays.join("")}${squares.join("")}<rect x="${left}" y="184" width="${barWidth}" height="9" rx="2" fill="${COLORS.empty}"/>${bar.join("")}${snake.join("")}</svg>`;
 }
 
@@ -279,20 +345,35 @@ function draw3D(days) {
   const css = [
     ".k{transform-box:fill-box;transform-origin:50% 100%;animation:wave 7s ease-in-out infinite}",
     "@keyframes wave{0%,14%,100%{transform:scaleY(1)}7%{transform:scaleY(1.28)}}",
-    "@media (prefers-reduced-motion:reduce){*{animation:none!important}}",
+    REDUCED_MOTION,
   ].join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-labelledby="t" ${FONT}><title id="t">3D commit calendar: ${plural(total, "contribution")} on ${plural(activeDays, "active day")} in the last year</title><style>${css}</style><rect width="${width}" height="${height}" rx="6" fill="${COLORS.card}"/><text x="${width - 22}" y="36" font-size="18" font-weight="600" text-anchor="end" fill="${COLORS.title}">Commits in 3D</text>${factLines}${floor}${months.join("")}${blocks.join("")}<text x="22" y="383" font-size="11" fill="${COLORS.muted}">Less</text>${legend}<text x="148" y="383" font-size="11" fill="${COLORS.muted}">More</text></svg>`;
 }
 
 // ---------- run ----------
 
+const saved = JSON.parse(await readFile(new URL("unlinked-commits.json", import.meta.url), "utf8"));
 const dataFlag = process.argv.indexOf("--data");
-const days = dataFlag > -1
+const github = dataFlag > -1
   ? JSON.parse(await readFile(process.argv[dataFlag + 1], "utf8"))
-  : await fetchDays(process.env.GITHUB_LOGIN, process.env.GITHUB_TOKEN);
+  : await fetchFromGitHub(process.env.GITHUB_LOGIN, saved.publicReposCheckedUntil);
 
+const unlinked = addUp(saved.days, github.unlinked);
+const days = withLevels(github.days.map((d) => ({ ...d, count: d.count + (unlinked[d.date] ?? 0) })));
+const history = addUp(github.history, unlinked);
+const today = days.at(-1).date;
+
+const pictures = {
+  "commit-snake.svg": drawSnake(days),
+  "commit-3d.svg": draw3D(days),
+  "commit-streak.svg": drawStreak(history, today),
+  "commit-month.svg": drawMonth(days),
+  "commit-stats.svg": drawStats(days, github.stats),
+};
 const assets = new URL("../assets/", import.meta.url);
 await mkdir(assets, { recursive: true });
-await writeFile(new URL("commit-snake.svg", assets), drawSnake(days));
-await writeFile(new URL("commit-3d.svg", assets), draw3D(days));
-console.log(`Drew ${plural(summarize(days).total, "contribution")} over ${summarize(days).weeks} weeks.`);
+for (const [name, svg] of Object.entries(pictures)) await writeFile(new URL(name, assets), svg);
+
+const fromGitHub = summarize(github.days).total;
+const { total } = summarize(days);
+console.log(`Drew ${plural(total, "contribution")} for the last year: ${fromGitHub} from GitHub's calendar and ${total - fromGitHub} it can't link to me.`);

@@ -108,11 +108,12 @@
 <p align="center">
   <img src="assets/commit-snake.svg" width="99%" alt="A snake eating the green squares of my GitHub commit calendar">
   <img src="assets/commit-3d.svg" width="99%" alt="My GitHub commits over the last year as 3D green blocks">
-  <img src="https://streak-stats.demolab.com/?user=shlndra&theme=radical&card_width=700" width="99%" alt="My total contributions, current streak and longest streak">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=shlndra&theme=redical&area=true&radius=8&custom_title=Daily%20GitHub%20activity%20in%20the%20last%2031%20days" width="99%" alt="Graph of my daily GitHub activity in the last 31 days">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=shlndra&theme=radical" width="49%" alt="My GitHub stats: stars, commits, pull requests and issues">
+  <img src="assets/commit-streak.svg" width="99%" alt="My total contributions, current streak and longest streak">
+  <img src="assets/commit-month.svg" width="99%" alt="Line graph of my daily GitHub activity in the last 31 days">
+  <img src="assets/commit-stats.svg" width="49%" alt="My GitHub stats: active days, stars, pull requests, issues, repos and busiest weekday">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=shlndra&theme=radical" width="49%" alt="My top languages by repo">
 </p>
+<p align="center"><sub>🔒 Includes my private repos, and commits GitHub hasn't linked to my account. That's why the total is higher than GitHub's own calendar.</sub></p>
 
 ## 🛠️ Tech stack
 

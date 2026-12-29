@@ -2,16 +2,16 @@ name: Redraw commit calendar
 
 on:
   schedule:
-    - cron: "47 20 * * *" # 02:17 in India, every day
+    - cron: "47 */4 * * *" # every 4 hours, 02:17 in India is one of them
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
   push:
     branches: [main]
     paths:
-      - scripts/commit-calendar.mjs
+      - scripts/**
       - .github/workflows/commit-calendar.yml
 
 permissions:
-  contents: write # only to save the two pictures in this repo
+  contents: write # only to save the pictures in this repo
 
 concurrency:
   group: commit-calendar
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - name: Draw the snake and the 3D blocks
+      - name: Draw the pictures
         run: node scripts/commit-calendar.mjs
         env:
           GITHUB_LOGIN: ${{ github.repository_owner }}
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/commit-snake.svg assets/commit-3d.svg
+          git add assets/commit-*.svg
           if ! git diff --cached --quiet; then
             git commit -m "Redraw commit calendar"
             git push
